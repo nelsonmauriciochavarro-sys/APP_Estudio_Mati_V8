@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mati • Estudio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.4.4/libs/lz-string.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🏫</div>
+      <div>
+        <div class="brand-title">Mati • Estudio</div>
+        <div class="brand-subtitle">Sesiones de 15 ejercicios • Medallas por acierto 🏅</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#/crear" id="navCrear">Crear</a>
+      <a href="#/hacer" id="navHacer">Hacer</a>
+      <a href="#/reporte" id="navReporte">Reporte</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="viewCrear" class="card hidden">
+      <h1>Modo Papá</h1>
+      <p class="muted">Sube <b>un solo archivo Excel</b> (<b>.xls</b> o <b>.xlsx</b>) con 2 hojas: <b>EJERCICIOS</b> y <b>LECTURAS</b>.</p>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Archivo Excel</label>
+          <input type="file" id="fileExcel" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" />
+          <div class="hint">Hojas requeridas: <b>EJERCICIOS</b> y <b>LECTURAS</b> (no importa mayúsculas/minúsculas).</div>
+        </div>
+        <div class="field">
+          <label>Nombre del niño</label>
+          <input type="text" id="kidName" value="Mati" />
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="field">
+          <label>Ejercicios por sesión</label>
+          <input type="number" id="sessionSize" value="15" min="5" max="60" />
+        </div>
+        <div class="field">
+          <label>Medallas</label>
+          <select id="medalsMode">
+            <option value="per_correct" selected>1 por acierto (se revelan al final)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Mezclar preguntas</label>
+          <select id="shuffleMode">
+            <option value="on" selected>Sí</option>
+            <option value="off">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sonidos</label>
+          <select id="soundMode">
+            <option value="on" selected>Activados 🔊</option>
+            <option value="off">Silencio 🔇</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="field">
+          <label>Modo juego</label>
+          <select id="gameMode">
+            <option value="none" selected>Sin juego</option>
+            <option value="hangman">Ahorcado (vidas)</option>
+            <option value="race">Carrera (progreso)</option>
+            <option value="battle">Batalla (energía)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Vidas (errores máximos)</label>
+          <input type="number" id="maxMistakes" value="5" min="1" max="10" />
+        </div>
+        <div class="field">
+          <label>Bloquear respuesta al avanzar</label>
+          <select id="lockMode">
+            <option value="on" selected>Sí (recomendado)</option>
+            <option value="off">No</option>
+          </select>
+        </div>
+      </div>
+
+
+      <div class="filters">
+        <div class="filterGroup">
+          <div class="filterTitle">Temas (se detectan del archivo)</div>
+          <div id="temasBox" class="chipsRow"></div>
+        </div>
+        <div class="filterGroup">
+          <div class="filterTitle">Dificultad (se detecta del archivo)</div>
+          <div id="diffsBox" class="chipsRow"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btnPreview" disabled>Previsualizar</button>
+        <button class="btn primary" id="btnGenerate" disabled>Generar link</button>
+      </div>
+
+      <div id="previewBox" class="preview hidden">
+        <h2>Previsualización</h2>
+        <div class="muted" id="previewMeta"></div>
+        <div id="previewList"></div>
+      </div>
+
+      <div id="shareBox" class="share hidden">
+        <h2>Link listo para WhatsApp</h2>
+        <div class="field">
+          <label>URL</label>
+          <input type="text" id="shareUrl" readonly />
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnShareTask">Compartir por WhatsApp</button>
+          <a class="btn ghost" id="btnOpenLink" target="_blank" rel="noreferrer">Abrir</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewHacer" class="card hidden">
+      <div class="taskHeader">
+        <div>
+          <h1 id="taskTitle">Hola, Mati 👋</h1>
+          <div class="muted" id="taskSubtitle">Vamos con tu sesión.</div>
+        </div>
+        <div class="medals">
+          <div class="medalsCount" id="medalsCount">🏅 ?</div>
+          <div class="progress" id="progressText">0/0</div>
+        </div>
+      </div>
+      
+      <div class="taskStack">
+        <div class="gameWrap" id="gameWrap">
+          <div class="gameHeader">
+            <div class="gameTitle" id="gameTitle">Juego</div>
+            <div class="gameStats" id="gameStats"></div>
+          </div>
+
+          <div class="gameToolbar">
+            <button class="btn small" id="btnSoundToggle" type="button">🔊 Sonido</button>
+          </div>
+
+          <canvas id="gameCanvas" width="920" height="160" aria-label="Juego"></canvas>
+          <div class="muted gameHint" id="gameHint"></div>
+        </div>
+
+        <div id="taskArea" class="taskArea"></div>
+
+        <div class="actions">
+          <button class="btn" id="btnPrev" disabled>Anterior</button>
+          <button class="btn primary" id="btnNext" disabled>Siguiente</button>
+        </div>
+      </div>
+
+<div id="finishBox" class="finish hidden">
+        <h2>¡Terminaste! 🎉</h2>
+        <div class="score" id="scoreText"></div>
+
+        <div class="actions">
+          <button class="btn primary" id="btnMakeReport">Enviar reporte a papá</button>
+        </div>
+
+        <div id="reportBox" class="share hidden">
+          <h3>Listo ✅</h3>
+          <div class="actions">
+            <button class="btn primary" id="btnShareReport">Compartir por WhatsApp</button>
+            <a class="btn ghost" id="btnOpenReport" target="_blank" rel="noreferrer">Abrir reporte</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewReporte" class="card hidden">
+      <h1>Reporte</h1>
+      <p class="muted">Abre aquí el link que te envió Mati y verás los resultados.</p>
+      <div id="reportArea"></div>
+    </section>
+
+    <section id="viewEmpty" class="card hidden">
+      <h1>Bienvenido</h1>
+      <p class="muted">Ve a <b>Crear</b> para cargar el Excel y generar el link de WhatsApp. O abre un link de sesión/reporte.</p>
+      <div class="actions">
+        <a class="btn primary" href="#/crear">Ir a Crear</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <span>Hecho con ❤️ para <b>Mati</b> • MIO</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

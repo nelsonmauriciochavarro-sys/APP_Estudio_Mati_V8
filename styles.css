@@ -1,0 +1,212 @@
+/* Minimal, mobile-first */
+:root{--bg:#0b1220;--text:#e8eefc;--muted:#a9b7d6;--primary:#4fa3ff;--good:#36d399;--bad:#ff6b6b}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans","Helvetica Neue",sans-serif;background:radial-gradient(1200px 800px at 10% 0%,#16264a 0%,var(--bg) 55%),var(--bg);color:var(--text)}
+a{color:var(--text);text-decoration:none}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(34,50,81,.7)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,rgba(79,163,255,.25),rgba(54,211,153,.18));border:1px solid rgba(79,163,255,.25);font-size:22px}
+.brand-title{font-weight:800;letter-spacing:.2px}
+.brand-subtitle{color:var(--muted);font-size:12px;margin-top:2px}
+.nav{display:flex;gap:14px}
+.nav a{padding:8px 10px;border-radius:12px;border:1px solid transparent;color:var(--muted)}
+.nav a.active{color:var(--text);border-color:rgba(79,163,255,.35);background:rgba(79,163,255,.10)}
+.container{max-width:980px;margin:18px auto;padding:0 14px 30px}
+.card{background:rgba(15,26,46,.92);border:1px solid rgba(34,50,81,.75);border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.hidden{display:none}
+h1{margin:0 0 8px 0;font-size:22px}h2{margin:14px 0 10px 0;font-size:18px}h3{margin:14px 0 10px 0;font-size:16px}
+p{margin:8px 0}.muted{color:var(--muted)}.hint{color:var(--muted);font-size:12px;margin-top:8px}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:12px;color:var(--muted)}
+input[type="text"],input[type="number"],select{width:100%;background:rgba(11,18,32,.55);color:var(--text);border:1px solid rgba(34,50,81,.9);border-radius:14px;padding:10px 12px;outline:none}
+input[type="file"]{padding:10px 12px;border:1px dashed rgba(34,50,81,.9);border-radius:14px;background:rgba(11,18,32,.35);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+@media (min-width:860px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.filters{display:grid;gap:12px;margin:10px 0}
+.filterGroup{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filterTitle{width:100%;color:var(--muted);font-size:12px}
+.chipsRow{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;border:1px solid rgba(34,50,81,.9);background:rgba(11,18,32,.35);color:var(--text);font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{appearance:none;border:none;padding:10px 12px;border-radius:14px;cursor:pointer;background:rgba(11,18,32,.45);border:1px solid rgba(34,50,81,.95);color:var(--text)}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,rgba(79,163,255,.85),rgba(79,163,255,.55));border-color:rgba(79,163,255,.55)}
+.btn.ghost{background:transparent;border-color:rgba(34,50,81,.95);color:var(--muted)}
+.preview,.share,.finish{margin-top:14px;padding-top:12px;border-top:1px solid rgba(34,50,81,.7)}
+.previewItem{padding:10px 10px;border:1px solid rgba(34,50,81,.75);border-radius:14px;background:rgba(11,18,32,.35);margin:10px 0}
+.previewMeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:12px;border:1px solid rgba(34,50,81,.9);color:var(--muted);background:rgba(11,18,32,.3)}
+.taskHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.medals{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.medalsCount{padding:8px 10px;border-radius:14px;border:1px solid rgba(54,211,153,.35);background:rgba(54,211,153,.10)}
+.progress{color:var(--muted);font-size:12px}
+.taskArea{border:1px solid rgba(34,50,81,.7);border-radius:18px;padding:14px;background:rgba(11,18,32,.28)}
+.qTitle{font-weight:800;margin-bottom:10px}
+.qMeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qOptions{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:14px;border:1px solid rgba(34,50,81,.75);background:rgba(15,26,46,.55)}
+.opt input{margin-top:3px}
+.readingBox{margin:10px 0 14px 0;padding:12px;border-radius:16px;border:1px solid rgba(79,163,255,.25);background:rgba(79,163,255,.08)}
+.readingTitle{font-weight:800;margin-bottom:6px}
+.readingText{color:var(--text);line-height:1.35;white-space:pre-wrap}
+.explainBox{margin-top:12px;padding:10px 12px;border-radius:16px;border:1px solid rgba(54,211,153,.25);background:rgba(54,211,153,.06)}
+.explainBox summary{cursor:pointer;font-weight:800}
+.explainText{margin-top:8px;white-space:pre-wrap}
+.score{font-size:18px;font-weight:800;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 12px;border-radius:14px;background:rgba(15,26,46,.95);border:1px solid rgba(34,50,81,.9);box-shadow:0 14px 40px rgba(0,0,0,.35);color:var(--text)}
+.toast.good{border-color:rgba(54,211,153,.55)}.toast.bad{border-color:rgba(255,107,107,.55)}
+.footer{max-width:980px;margin:0 auto;padding:10px 14px 22px;color:var(--muted);font-size:12px;text-align:center}
+
+
+/* Game widget */
+.gameWrap{
+  margin: 10px 0 14px 0;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(34,50,81,.7);
+  background: rgba(11,18,32,.22);
+}
+.gameHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.gameTitle{font-weight:800}
+.gameStats{color:var(--muted); font-size:12px}
+#gameCanvas{
+  width:100%;
+  height:auto;
+  border-radius: 14px;
+  border: 1px solid rgba(34,50,81,.75);
+  background: rgba(15,26,46,.55);
+}
+.gameHint{margin-top:8px; font-size:12px}
+
+
+/* Compact header in kid mode */
+body.mode-task .topbar{ display:none; }
+body.mode-task .footer{ display:none; }
+
+/* Task layout: question + game side-by-side */
+.taskLayout{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:14px;
+  align-items:start;
+}
+.taskMain{min-width:0;}
+.taskSide{min-width:0;}
+@media (max-width: 980px){
+  .taskLayout{ grid-template-columns: 1fr; }
+}
+
+/* Game widget improvements */
+.gameWrap{
+  margin: 0;
+  padding: 12px;
+}
+.gameToolbar{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:10px;
+}
+.btn.small{
+  padding:8px 10px;
+  font-size:12px;
+  border-radius: 12px;
+}
+#gameCanvas{
+  width:100%;
+  height:auto;
+  border-radius: 16px;
+}
+
+
+/* v6 overrides: smaller game panel + better readability */
+.taskLayout{ grid-template-columns: 1.35fr .65fr; }
+.taskSide{ max-width: 420px; justify-self:end; }
+@media (max-width: 980px){
+  .taskSide{ max-width:none; justify-self:stretch; }
+}
+.gameWrap{ padding:10px; }
+#gameCanvas{ max-height: 240px; }
+
+.qTitle{ font-size:20px; line-height:1.25; }
+.opt{ font-size:16px; line-height:1.35; }
+.readingText{ font-size:15px; line-height:1.45; }
+.taskArea{ padding:16px; }
+
+
+/* v7: Game on top within same study area */
+.taskStack{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+body.mode-task .topbar{ display:none; }
+body.mode-task .footer{ display:none; }
+
+/* Slightly smaller game box */
+body.mode-task .gameWrap{
+  max-width: 980px;
+  padding: 10px;
+  border-radius: 16px;
+}
+body.mode-task #gameCanvas{
+  border-radius: 14px;
+}
+
+/* Better legibility */
+body.mode-task .qTitle{ font-size: 20px; line-height: 1.25; }
+body.mode-task .opt{ font-size: 16px; }
+body.mode-task .readingText{ font-size: 15px; line-height: 1.4; }
+
+
+/* v8: Compact game + stronger question emphasis */
+body.mode-task .gameWrap{
+  padding: 8px;
+  border-radius: 14px;
+  max-width: 980px;
+}
+body.mode-task #gameCanvas{
+  max-height: 150px;
+}
+body.mode-task .gameHeader{
+  margin-bottom: 6px;
+}
+body.mode-task .gameToolbar{
+  margin-bottom: 6px;
+}
+
+/* Question emphasis */
+body.mode-task .taskArea{
+  padding-top: 2px;
+}
+body.mode-task .qTitle{
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.25;
+  padding: 12px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  letter-spacing: .2px;
+}
+body.mode-task .qMeta{
+  margin-top: 10px;
+}
+body.mode-task .opt{
+  font-size: 16px;
+}
+body.mode-task .readingTitle{
+  font-size: 14px;
+  font-weight: 800;
+}
+body.mode-task .readingText{
+  font-size: 15px;
+  line-height: 1.45;
+}
